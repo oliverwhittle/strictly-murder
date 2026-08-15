@@ -1,38 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=Nosifer&family=Special+Elite&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ephesis&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background: #262220;
+    color: white;
+    font-family: 'Special Elite', cursive;
+    overflow-x: hidden;
+    cursor: url('../public/icons8-search-ios-27-outlined-32.png'), default;
+}
 .App {
-  text-align: center;
+    min-height: 100vh;
 }
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ---------------- HERO ---------------- */
+.hero {
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.hero h1 {
+    font-family: 'Ephesis', cursive;
+    font-size: 10rem;
+    color: #ddd;
+    z-index: 2;
 }
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.tagline {
+    margin-top: 25px;
+    font-size: 3rem;
+    color: #ddd;
+    letter-spacing: 2px;
+    z-index: 2;
 }
-
-.App-link {
-  color: #61dafb;
+/* Blood splatter */
+.blood {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 550px;
+    opacity: .45;
+    z-index: 0;
+    pointer-events: none;
 }
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.hero h1,
+.tagline {
+    position: relative;
+    z-index: 2;
+}
+@keyframes pulse {
+    0% {
+        transform: scale(.9) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.05) rotate(5deg);
+    }
+    100% {
+        transform: scale(.9) rotate(0deg);
+    }
+}
+/* ---------------- SERVICES ---------------- */
+.services {
+    padding: 80px 5%;
+}
+.services h2 {
+    text-align: center;
+    color: #ddd;
+    margin-bottom: 50px;
+    letter-spacing: 5px;
+    font-size: 4rem;
+}
+.dossier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 80px;
+}
+.dossier {
+    background: #e7dcc2;
+    color: #262220;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #a88c4b;
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, .6);
+    transform: rotate(-2deg);
+    transition: .3s;
+}
+.dossier:nth-child(even) {
+    transform: rotate(2deg);
+}
+.dossier:hover {
+    transform: rotate(0deg) scale(1.04);
+}
+.dossier h3 {
+    color: #8b0000;
+    margin-bottom: 20px;
+}
+.dossier h4 {
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+.dossier p {
+    line-height: 1.7;
+}
+.stamp {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    color: #aa0000;
+    border: 3px solid #aa0000;
+    padding: 5px 12px;
+    font-size: 1rem;
+    transform: rotate(-15deg);
+    opacity: .7;
+}
+.case-image {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    margin-bottom: 25px;
+    border: 6px solid #f4ead3;
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, .35);
+}
+/* Contact */
+/* ===========================
+   Evidence Board
+=========================== */
+.evidence-board{
+    background:#262220;
+    padding:100px 20px;
+}
+.evidence-board h2{
+    text-align:center;
+    color:#d6c9ab;
+    letter-spacing:5px;
+    margin-bottom:60px;
+}
+.board{
+    position:relative;
+    max-width:1200px;
+    height:500px;
+    margin:auto;
+}
+/* ===========================
+   Evidence Cards
+=========================== */
+.evidence{
+    position:absolute;
+    background:#efe4c7;
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.45);
+    padding:20px;
+    border:1px solid #d1b780;
+}
+.evidence h3{
+    color:#8b0000;
+    margin-bottom:15px;
+}
+.evidence p{
+    line-height:1.6;
+    color:#262220;
+}
+.photo1{
+    width:240px;
+    top:0px;
+    left:0px;
+    transform:rotate(-5deg);
+}
+.photo2{
+    width:240px;
+    top:300px;
+    right:40px;
+    transform:rotate(2deg);
+}
+.photo1, .photo2{
+    position:absolute;
+}
+.photo1 p, .photo2 p{
+    position:absolute;
+    bottom:8px;
+    left:0;
+    width:100%;
+    text-align:center;
+    font-size:1.2rem;
+    color:#262220;
+}
+.photo1 img, .photo2 img{
+    width:100%;
+    display:block;
+    border:12px solid white;
+    border-bottom:40px solid white;
+    box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+.note1 {
+    width:240px;
+    top:50px;
+    right:60px;
+    transform:rotate(-4deg);
+}
+.note2 {
+    width:240px;
+    bottom:20px;
+    left:20px;
+    transform:rotate(4deg);
+}
+.contact{
+    width:320px;
+    bottom:140px;
+    left:450px;
+    transform:rotate(-2deg);
+}
+/* ===========================
+   Pins
+=========================== */
+.pin{
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:#920000;
+    border-radius:50%;
+    top:-9px;
+    left:50%;
+    z-index:2;
+    transform:translateX(-50%);
+    box-shadow:
+        0 3px 8px rgba(0,0,0,.45);
+}
+/* ===========================
+   Red String
+=========================== */
+.string{
+    position:absolute;
+    height:3px;
+    background:#8b0000;
+    transform-origin:left center;
+}
+.string1{
+    width:518px;
+    top:0px;
+    left:118px;
+    z-index:0;
+    transform:rotate(17.5deg);
+}
+.string2{
+    width:490px;
+    bottom:170px;
+    left:140px;
+    z-index:0;
+    transform:rotate(-20deg);
+}
+.string3{
+    width:430px;
+    top:154px;
+    right: 170px;
+    z-index:0;
+    transform:rotate(-14deg);
+}
+.string4{
+    width:460px;
+    top:154px;
+    right:140px;
+    z-index:0;
+    transform:rotate(18deg);
+}
+/* ===========================
+   Button
+=========================== */
+.contact-button{
+    display:inline-block;
+    margin-top:25px;
+    background:#d4be8d;
+    color:#262220;
+    padding:15px 35px;
+    border:2px solid #8b6c34;
+    text-decoration:none;
+    text-transform:uppercase;
+    font-weight:bold;
+    letter-spacing:2px;
+    transition:.3s;
+}
+.contact-button:hover{
+    background:#c3ab78;
+    transform:translateY(-3px);
+}
+/* ===========================
+   Text
+=========================== */
+.evidence h3{
+    color:#8b0000;
+    margin-bottom:15px;
+}
+.evidence p{
+    line-height:1.6;
+}
+/* Footer */
+footer {
+    background: #262220;
+    color: #ddd;
+    text-align: center;
+    padding: 30px 20px;
+}
+footer a {
+    color: #ddd;
+    text-decoration: none;
+    transition: .3s;
+}
+footer a:hover {
+    color: #aa0000;
+}
+footer p {
+    margin: 10px 0;
+    font-size: 2rem;
+}
+footer .social-links {
+    margin-top: 10px;
+}
+footer .social-links a {
+    margin: 0 10px;
+    font-size: 2rem;
+}
+/* Responsive */
+@media(max-width:768px) {
+    .blood {
+        width: 300px;
+        height: 300px;
+    }
+    .hero {
+        height: 50vh;
+    }
+    .hero h1 {
+        font-size: 7rem;
+        line-height: 1;
+        overflow: wrap;
+        text-align: center;
+    }
+    .hero .tagline {
+        font-size: 1.5rem;
+    }
+    .services h2 {
+        font-size: 3rem;
+        margin-bottom: 25px;
+    }
+    .services {
+        padding: 50px 20px;
+    }
+    .dossier-grid {
+        padding: 22px;
+    }
+    .evidence-board {
+        padding: 50px 20px;
+    }
+    .board {
+        height: auto;
+    }
+    .board > :not(.contact) {
+        display: none;
+    }
+    .board > .contact {
+        position: static;
+        transform: none;
+        margin: 0 auto;
+    }
+    .footer-content p {
+        font-size: 1.5rem;
+    }
+    .footer-content .email {
+        font-size: 1.3rem;
+    }
 }
