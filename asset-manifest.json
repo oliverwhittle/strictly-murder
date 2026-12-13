@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/strictly-murder/static/css/main.48493f8b.css",
-    "main.js": "/strictly-murder/static/js/main.de770c50.js",
+    "main.css": "/strictly-murder/static/css/main.aba04f26.css",
+    "main.js": "/strictly-murder/static/js/main.aaeaaf31.js",
     "index.html": "/strictly-murder/index.html",
-    "main.48493f8b.css.map": "/strictly-murder/static/css/main.48493f8b.css.map",
-    "main.de770c50.js.map": "/strictly-murder/static/js/main.de770c50.js.map"
+    "main.aba04f26.css.map": "/strictly-murder/static/css/main.aba04f26.css.map",
+    "main.aaeaaf31.js.map": "/strictly-murder/static/js/main.aaeaaf31.js.map"
   },
   "entrypoints": [
-    "static/css/main.48493f8b.css",
-    "static/js/main.de770c50.js"
+    "static/css/main.aba04f26.css",
+    "static/js/main.aaeaaf31.js"
   ]
 }
